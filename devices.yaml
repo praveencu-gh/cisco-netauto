@@ -13,4 +13,11 @@ routers:
     commands:
       - "vtysh -c 'show ip bgp summary'"
       - "vtysh -c 'show ip route'"
+  - name: "Cisco IOS XE Sandbox"
+    device_type: "cisco_ios"
+    host: "devnetsandboxiosxec9k.cisco.com"
+    secret_path: "network/lab-router"
+    commands:
+      - "show ip bgp summary"
+
 
