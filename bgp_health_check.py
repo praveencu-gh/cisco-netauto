@@ -1,10 +1,7 @@
 import os
 import hvac
 import yaml
-from dotenv import load_dotenv
 from netmiko import ConnectHandler, NetmikoTimeoutException, NetmikoAuthenticationException
-
-load_dotenv()
 
 
 def get_vault_credentials(secret_path: str) -> tuple[str, str]:
@@ -13,12 +10,12 @@ def get_vault_credentials(secret_path: str) -> tuple[str, str]:
     vault_token = os.getenv("VAULT_TOKEN") or os.getenv("BAO_TOKEN")
 
     if not vault_token:
-        raise ValueError("VAULT_TOKEN or BAO_TOKEN environment variable is missing.")
+        raise ValueError("VAULT_TOKEN environment variable is missing.")
 
     client = hvac.Client(url=vault_url, token=vault_token)
 
     if not client.is_authenticated():
-        raise PermissionError("Failed to authenticate to Vault/OpenBao. Check VAULT_TOKEN / BAO_TOKEN.")
+        raise PermissionError("Failed to authenticate to Vault/OpenBao. Check VAULT_TOKEN.")
 
     # Read from KV version 2 secrets engine
     response = client.secrets.kv.v2.read_secret_version(
@@ -44,19 +41,11 @@ def check_bgp_neighbors(router: dict, username: str, password: str) -> None:
         "host": router["host"],
         "username": username,
         "password": password,
-        "conn_timeout": 30,
+        "conn_timeout": 10,
     }
-    if "cisco" in router["device_type"]:
-        connection_params["secret"] = password
 
     try:
         with ConnectHandler(**connection_params) as conn:
-            if "cisco" in router["device_type"]:
-                try:
-                    conn.enable()
-                except Exception:
-                    pass
-
             bgp_peers = conn.send_command("show ip bgp summary", use_textfsm=True)
             if not isinstance(bgp_peers, list) or not bgp_peers:
                 print(f"  [INFO] No active BGP neighbors found on {router['name']}.")
