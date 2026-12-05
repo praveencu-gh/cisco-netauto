@@ -11,12 +11,12 @@ load_dotenv()
 # Replace these values with the live dynamic ones from your DevNet Dashboard!
 CISCO_DEVICE = {
     "device_type": "cisco_ios",
-    "host": "devnetsandboxiosxec9k.cisco.com",  # Fixed: removed leading colon ':'
-    "username": "praveen_",                      # Sandbox username
-    "password": "S7W&3P7jn!*i",                  # Sandbox password
-    "secret": "S7W&3P7jn!*i",                    # Enable secret (matches password)
-    "port": 22,
-    "conn_timeout": 30,                          # Allows time for DevNet handshake
+    "host": os.getenv("CISCO_HOST", "devnetsandboxiosxec9k.cisco.com"),
+    "username": os.getenv("CISCO_USERNAME", "praveen_"),
+    "password": os.getenv("CISCO_PASSWORD", "K2zV&2Ar#2jQ"),
+    "secret": os.getenv("CISCO_SECRET", os.getenv("CISCO_PASSWORD", "K2zV&2Ar#2jQ")),
+    "port": int(os.getenv("CISCO_PORT", 22)),
+    "conn_timeout": 30,
 }
 
 def fetch_network_data():

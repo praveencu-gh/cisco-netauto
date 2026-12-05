@@ -28,8 +28,8 @@ SANDBOX_DEVICE = {
     "device_type": "cisco_ios",
     "host": os.getenv("CISCO_HOST", "devnetsandboxiosxec9k.cisco.com"),
     "username": os.getenv("CISCO_USERNAME", "praveen_"),
-    "password": os.getenv("CISCO_PASSWORD", "S7W&3P7jn!*i"),
-    "secret": os.getenv("CISCO_SECRET", "S7W&3P7jn!*i"),
+    "password": os.getenv("CISCO_PASSWORD", "K2zV&2Ar#2jQ"),
+    "secret": os.getenv("CISCO_SECRET", os.getenv("CISCO_PASSWORD", "K2zV&2Ar#2jQ")),
     "port": int(os.getenv("CISCO_PORT", 22)),
     "conn_timeout": 30,
 }

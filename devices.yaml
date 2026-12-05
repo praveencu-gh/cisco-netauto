@@ -1,0 +1,16 @@
+routers:
+  - name: "spine1 (Nokia SR Linux)"
+    device_type: "nokia_srl"
+    host: "172.20.20.3"
+    secret_path: "network/srl-spine"
+    commands:
+      - "show network-instance default protocols bgp neighbor"
+      - "show interface ethernet-1/1"
+  - name: "leaf1 (FRRouting)"
+    device_type: "linux"
+    host: "172.20.20.2"
+    secret_path: "network/frr-leaf"
+    commands:
+      - "vtysh -c 'show ip bgp summary'"
+      - "vtysh -c 'show ip route'"
+
